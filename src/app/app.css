@@ -15,3 +15,15 @@
   flex-direction: column;
   gap: 1.5rem;
 }
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 0;
+  }
+
+  .main {
+    padding: 1rem 1rem 7rem 1rem;
+  }
+}

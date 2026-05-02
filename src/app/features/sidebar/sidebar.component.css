@@ -84,3 +84,63 @@
   color: #475569;
   padding: 8px 10px;
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    background: #1e293b;
+    border-radius: 0;
+    flex-direction: column;
+    padding: 0.5rem 1rem 0.75rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    z-index: 50;
+    gap: 0.4rem;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .sidebar-section {
+    display: block;
+  }
+
+  .section-label {
+    font-size: 10px;
+    margin-bottom: 0.4rem;
+  }
+
+  .city-list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.5rem;
+  }
+
+  .city-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .city-item {
+    flex-shrink: 0;
+    background: rgba(148, 163, 184, 0.06);
+    border-radius: 999px;
+    padding: 5px 12px;
+    gap: 4px;
+  }
+
+  .city-item__remove {
+    opacity: 1;
+    font-size: 13px;
+  }
+
+  .empty-hint {
+    font-size: 12px;
+    padding: 4px 0;
+  }
+}
