@@ -1,0 +1,108 @@
+<div class="weather-page">
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" *ngIf="loading()">
+    <p>Loading weather data…</p>
+  </div>
+
+  <!-- Search -->
+  <header class="search-bar">
+    <div class="search-input-wrap">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input
+        type="text"
+        placeholder="Search for cities"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchInput()"
+        (keydown.enter)="onSearchEnter()"
+        (blur)="hideSuggestions()"
+        autocomplete="off"
+      />
+    </div>
+
+    <ul class="suggestions" *ngIf="showSuggestions()">
+      <li
+        *ngFor="let city of suggestions()"
+        (mousedown)="selectSuggestion(city)"
+      >
+        <i class="fa-solid fa-location-dot"></i>
+        <span class="city-name">{{ city.name }}</span>
+        <span class="city-country">{{ city.country }}</span>
+      </li>
+    </ul>
+  </header>
+
+  <!-- Error banner -->
+  <div class="error-banner" *ngIf="error()">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="current() && !loading()">
+
+    <!-- Current weather -->
+    <section class="current-card">
+      <div class="current-info">
+        <h2>{{ current()!.city }}, {{ current()!.country }}</h2>
+        <p class="rain-chance">Chance of rain: {{ current()!.rainChance }}%</p>
+        <p class="temperature">
+          {{ current()!.temp | kelvinToCelsius : (showKelvin() ? 'K' : 'C') }}
+        </p>
+        <button class="btn-unit" (click)="toggleUnit()">
+          Show {{ showKelvin() ? '°C' : 'K' }}
+        </button>
+      </div>
+      <img class="current-icon" [src]="iconUrl(current()!.icon)" alt="Weather icon" />
+    </section>
+
+    <!-- Hourly forecast -->
+    <section class="hourly-card">
+      <h3>Today's Forecast</h3>
+      <ul class="hourly-list">
+        <li *ngFor="let h of hourly()">
+          <span>{{ h.time }}</span>
+          <img [src]="iconUrl(h.icon)" alt="" />
+          <span>{{ h.temp | kelvinToCelsius : (showKelvin() ? 'K' : 'C') }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Air conditions -->
+    <section class="conditions-card">
+      <h3>Air Conditions</h3>
+      <ul class="conditions-list">
+        <li>
+          <span>Real Feel</span>
+            <strong>{{ current()!.feelsLike | kelvinToCelsius : (showKelvin() ? 'K' : 'C') }}</strong>
+        </li>
+        <li>
+          <span>Wind</span>
+          <strong>{{ current()!.windSpeed }} km/h</strong>
+        </li>
+        <li>
+          <span>Chance of Rain</span>
+          <strong>{{ current()!.rainChance }}%</strong>
+        </li>
+        <li>
+          <span>Humidity</span>
+          <strong>{{ current()!.humidity }}%</strong>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5-day forecast — outside main scroll, right column -->
+    <aside class="weekly-card" *ngIf="daily().length && !loading()">
+    <h3>5-Day Forecast</h3>
+    <ul class="weekly-list">
+        <li *ngFor="let d of daily()">
+        <span class="day-label">{{ d.label }}</span>
+        <img [src]="iconUrl(d.icon)" alt="" />
+        <span class="day-temps">{{ d.tempMax | kelvinToCelsius : (showKelvin() ? 'K' : 'C') }} / {{ d.tempMin | kelvinToCelsius : (showKelvin() ? 'K' : 'C') }}</span>
+        </li>
+    </ul>
+    </aside>
+
+  </ng-container>
+
+</div>

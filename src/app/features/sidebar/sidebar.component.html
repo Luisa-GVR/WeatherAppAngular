@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  <div class="logo">
+    <i class="fa-solid fa-cloud-sun"></i>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="section-label">Recent</p>
+
+    <ul class="city-list" *ngIf="cache.cities().length > 0">
+      <li
+        *ngFor="let city of cache.cities()"
+        class="city-item"
+        (click)="select(city)"
+      >
+        <span class="city-item__name">{{ city.name }}</span>
+        <span class="city-item__country">{{ city.country }}</span>
+        <button
+          class="city-item__remove"
+          (click)="remove($event, city)"
+          title="Remove"
+        >x</button>
+      </li>
+    </ul>
+
+    <p class="empty-hint" *ngIf="cache.cities().length === 0">
+      No recent searches
+    </p>
+  </div>
+</aside>
